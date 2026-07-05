@@ -1,21 +1,128 @@
-//
-//  ContentView.swift
-//  GeorgianReaderWatch Watch App
-//
-//  Created by Mannu Kremer on 05/07/2026.
-//
-
 import SwiftUI
+import AVFoundation
+import WatchKit
 
 struct ContentView: View {
+    private let items = ExposureContent.startingSet
+    @State private var currentIndex = 0
+    @State private var showRomanization = false
+
+    private var item: ExposureItem { items[currentIndex] }
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 0) {
+            progressLabel
+                .padding(.bottom, 6)
+
+            Spacer()
+
+            georgianText
+            romanizationBlock
+            contextLabel
+
+            Spacer()
+
+            bottomButtons
         }
-        .padding()
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .onChange(of: currentIndex) {
+            showRomanization = false
+        }
+    }
+
+    // MARK: Subviews
+
+    private var progressLabel: some View {
+        Text("\(currentIndex + 1) / \(items.count)")
+            .font(.caption2)
+            .foregroundStyle(.tertiary)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    private var georgianText: some View {
+        Text(item.georgian)
+            .font(.system(size: item.isWord ? 28 : 52, weight: .light))
+            .minimumScaleFactor(0.5)
+            .lineLimit(1)
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, 4)
+    }
+
+    private var romanizationBlock: some View {
+        Group {
+            if showRomanization {
+                Text(item.romanization)
+                    .font(item.isWord ? .body : .headline)
+                    .transition(.opacity)
+            } else {
+                Text("tap to reveal")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: showRomanization)
+        .frame(maxWidth: .infinity)
+        .onTapGesture { showRomanization = true }
+    }
+
+    private var contextLabel: some View {
+        Group {
+            if showRomanization {
+                Text(item.context)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .transition(.opacity)
+                    .padding(.top, 2)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: showRomanization)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var bottomButtons: some View {
+        HStack(spacing: 12) {
+            Button {
+                speak(item.romanization.replacingOccurrences(of: " · ", with: " "))
+            } label: {
+                Image(systemName: "speaker.wave.2")
+                    .font(.caption)
+            }
+            .buttonStyle(.bordered)
+            .tint(.blue)
+
+            Button {
+                advance()
+            } label: {
+                HStack(spacing: 4) {
+                    Text("Next")
+                    Image(systemName: "chevron.right")
+                }
+                .font(.caption.bold())
+            }
+            .buttonStyle(.borderedProminent)
+            .frame(maxWidth: .infinity)
+        }
+        .padding(.top, 6)
+    }
+
+    // MARK: Actions
+
+    private func advance() {
+        WKInterfaceDevice.current().play(.click)
+        withAnimation {
+            currentIndex = (currentIndex + 1) % items.count
+        }
+    }
+
+    private func speak(_ text: String) {
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "ka-GE")
+            ?? AVSpeechSynthesisVoice(language: "en-US")
+        utterance.rate = 0.4
+        AVSpeechSynthesizer().speak(utterance)
     }
 }
 
