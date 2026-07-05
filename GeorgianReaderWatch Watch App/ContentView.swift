@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  GeorgianReader
+//  GeorgianReaderWatch Watch App
 //
 //  Created by Mannu Kremer on 05/07/2026.
 //

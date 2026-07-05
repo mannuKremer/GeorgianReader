@@ -1,17 +1,16 @@
-//
-//  GeorgianReaderApp.swift
-//  GeorgianReader
-//
-//  Created by Mannu Kremer on 05/07/2026.
-//
-
 import SwiftUI
+import GeorgianCore
 
 @main
 struct GeorgianReaderApp: App {
+    @State private var flashcardVM = FlashcardViewModel()
+    @State private var alphabetVM = AlphabetViewModel()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            IOSRootView()
+                .environment(flashcardVM)
+                .environment(alphabetVM)
         }
     }
 }

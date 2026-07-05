@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		47F17C052FFA63C60023CA27 /* GeorgianReaderWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 47F17C042FFA63C60023CA27 /* GeorgianReaderWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		47F17C342FFA68BF0023CA27 /* GeorgianCore in Frameworks */ = {isa = PBXBuildFile; productRef = 47F17C332FFA68BF0023CA27 /* GeorgianCore */; };
+		47F17C362FFA69160023CA27 /* GeorgianCore in Frameworks */ = {isa = PBXBuildFile; productRef = 47F17C352FFA69160023CA27 /* GeorgianCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		47F17BAA2FFA55B10023CA27 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +27,68 @@
 			remoteGlobalIDString = 47F17B9B2FFA55B00023CA27;
 			remoteInfo = GeorgianReader;
 		};
+		47F17BE12FFA635C0023CA27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47F17B942FFA55B00023CA27 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47F17BD32FFA635B0023CA27;
+			remoteInfo = GeorgianReaderMac;
+		};
+		47F17BEB2FFA635C0023CA27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47F17B942FFA55B00023CA27 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47F17BD32FFA635B0023CA27;
+			remoteInfo = GeorgianReaderMac;
+		};
+		47F17C062FFA63C60023CA27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47F17B942FFA55B00023CA27 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47F17C032FFA63C60023CA27;
+			remoteInfo = "GeorgianReaderWatch Watch App";
+		};
+		47F17C142FFA63C70023CA27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47F17B942FFA55B00023CA27 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47F17C032FFA63C60023CA27;
+			remoteInfo = "GeorgianReaderWatch Watch App";
+		};
+		47F17C1E2FFA63C70023CA27 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47F17B942FFA55B00023CA27 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47F17C032FFA63C60023CA27;
+			remoteInfo = "GeorgianReaderWatch Watch App";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		47F17C282FFA63C70023CA27 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				47F17C052FFA63C60023CA27 /* GeorgianReaderWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		47F17B9C2FFA55B00023CA27 /* GeorgianReader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GeorgianReader.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47F17BA92FFA55B10023CA27 /* GeorgianReaderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GeorgianReaderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		47F17BB32FFA55B10023CA27 /* GeorgianReaderUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GeorgianReaderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17BD42FFA635B0023CA27 /* GeorgianReaderMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GeorgianReaderMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17BE02FFA635C0023CA27 /* GeorgianReaderMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GeorgianReaderMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17BEA2FFA635C0023CA27 /* GeorgianReaderMacUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GeorgianReaderMacUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17BFF2FFA63C60023CA27 /* GeorgianReaderWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GeorgianReaderWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17C042FFA63C60023CA27 /* GeorgianReaderWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "GeorgianReaderWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17C132FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "GeorgianReaderWatch Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		47F17C1D2FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "GeorgianReaderWatch Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -45,6 +107,36 @@
 			path = GeorgianReaderUITests;
 			sourceTree = "<group>";
 		};
+		47F17BD52FFA635B0023CA27 /* GeorgianReaderMac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GeorgianReaderMac;
+			sourceTree = "<group>";
+		};
+		47F17BE32FFA635C0023CA27 /* GeorgianReaderMacTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GeorgianReaderMacTests;
+			sourceTree = "<group>";
+		};
+		47F17BED2FFA635C0023CA27 /* GeorgianReaderMacUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GeorgianReaderMacUITests;
+			sourceTree = "<group>";
+		};
+		47F17C082FFA63C60023CA27 /* GeorgianReaderWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "GeorgianReaderWatch Watch App";
+			sourceTree = "<group>";
+		};
+		47F17C162FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "GeorgianReaderWatch Watch AppTests";
+			sourceTree = "<group>";
+		};
+		47F17C202FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "GeorgianReaderWatch Watch AppUITests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +144,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				47F17C362FFA69160023CA27 /* GeorgianCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,6 +162,49 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		47F17BD12FFA635B0023CA27 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47F17C342FFA68BF0023CA27 /* GeorgianCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BDD2FFA635C0023CA27 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BE72FFA635C0023CA27 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C012FFA63C60023CA27 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C102FFA63C70023CA27 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C1A2FFA63C70023CA27 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +214,13 @@
 				47F17B9E2FFA55B00023CA27 /* GeorgianReader */,
 				47F17BAC2FFA55B10023CA27 /* GeorgianReaderTests */,
 				47F17BB62FFA55B10023CA27 /* GeorgianReaderUITests */,
+				47F17BD52FFA635B0023CA27 /* GeorgianReaderMac */,
+				47F17BE32FFA635C0023CA27 /* GeorgianReaderMacTests */,
+				47F17BED2FFA635C0023CA27 /* GeorgianReaderMacUITests */,
+				47F17C082FFA63C60023CA27 /* GeorgianReaderWatch Watch App */,
+				47F17C162FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests */,
+				47F17C202FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests */,
+				47F17C322FFA68BF0023CA27 /* Frameworks */,
 				47F17B9D2FFA55B00023CA27 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,8 +231,22 @@
 				47F17B9C2FFA55B00023CA27 /* GeorgianReader.app */,
 				47F17BA92FFA55B10023CA27 /* GeorgianReaderTests.xctest */,
 				47F17BB32FFA55B10023CA27 /* GeorgianReaderUITests.xctest */,
+				47F17BD42FFA635B0023CA27 /* GeorgianReaderMac.app */,
+				47F17BE02FFA635C0023CA27 /* GeorgianReaderMacTests.xctest */,
+				47F17BEA2FFA635C0023CA27 /* GeorgianReaderMacUITests.xctest */,
+				47F17BFF2FFA63C60023CA27 /* GeorgianReaderWatch.app */,
+				47F17C042FFA63C60023CA27 /* GeorgianReaderWatch Watch App.app */,
+				47F17C132FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests.xctest */,
+				47F17C1D2FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		47F17C322FFA68BF0023CA27 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -112,6 +269,7 @@
 			);
 			name = GeorgianReader;
 			packageProductDependencies = (
+				47F17C352FFA69160023CA27 /* GeorgianCore */,
 			);
 			productName = GeorgianReader;
 			productReference = 47F17B9C2FFA55B00023CA27 /* GeorgianReader.app */;
@@ -163,6 +321,162 @@
 			productReference = 47F17BB32FFA55B10023CA27 /* GeorgianReaderUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		47F17BD32FFA635B0023CA27 /* GeorgianReaderMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17BF22FFA635C0023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderMac" */;
+			buildPhases = (
+				47F17BD02FFA635B0023CA27 /* Sources */,
+				47F17BD12FFA635B0023CA27 /* Frameworks */,
+				47F17BD22FFA635B0023CA27 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				47F17BD52FFA635B0023CA27 /* GeorgianReaderMac */,
+			);
+			name = GeorgianReaderMac;
+			packageProductDependencies = (
+				47F17C332FFA68BF0023CA27 /* GeorgianCore */,
+			);
+			productName = GeorgianReaderMac;
+			productReference = 47F17BD42FFA635B0023CA27 /* GeorgianReaderMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		47F17BDF2FFA635C0023CA27 /* GeorgianReaderMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17BF52FFA635C0023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderMacTests" */;
+			buildPhases = (
+				47F17BDC2FFA635C0023CA27 /* Sources */,
+				47F17BDD2FFA635C0023CA27 /* Frameworks */,
+				47F17BDE2FFA635C0023CA27 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47F17BE22FFA635C0023CA27 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				47F17BE32FFA635C0023CA27 /* GeorgianReaderMacTests */,
+			);
+			name = GeorgianReaderMacTests;
+			packageProductDependencies = (
+			);
+			productName = GeorgianReaderMacTests;
+			productReference = 47F17BE02FFA635C0023CA27 /* GeorgianReaderMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		47F17BE92FFA635C0023CA27 /* GeorgianReaderMacUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17BF82FFA635C0023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderMacUITests" */;
+			buildPhases = (
+				47F17BE62FFA635C0023CA27 /* Sources */,
+				47F17BE72FFA635C0023CA27 /* Frameworks */,
+				47F17BE82FFA635C0023CA27 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47F17BEC2FFA635C0023CA27 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				47F17BED2FFA635C0023CA27 /* GeorgianReaderMacUITests */,
+			);
+			name = GeorgianReaderMacUITests;
+			packageProductDependencies = (
+			);
+			productName = GeorgianReaderMacUITests;
+			productReference = 47F17BEA2FFA635C0023CA27 /* GeorgianReaderMacUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		47F17BFE2FFA63C60023CA27 /* GeorgianReaderWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17C292FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch" */;
+			buildPhases = (
+				47F17BFD2FFA63C60023CA27 /* Resources */,
+				47F17C282FFA63C70023CA27 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47F17C072FFA63C60023CA27 /* PBXTargetDependency */,
+			);
+			name = GeorgianReaderWatch;
+			packageProductDependencies = (
+			);
+			productName = GeorgianReaderWatch;
+			productReference = 47F17BFF2FFA63C60023CA27 /* GeorgianReaderWatch.app */;
+			productType = "com.apple.product-type.application.watchapp2-container";
+		};
+		47F17C032FFA63C60023CA27 /* GeorgianReaderWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17C252FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch Watch App" */;
+			buildPhases = (
+				47F17C002FFA63C60023CA27 /* Sources */,
+				47F17C012FFA63C60023CA27 /* Frameworks */,
+				47F17C022FFA63C60023CA27 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				47F17C082FFA63C60023CA27 /* GeorgianReaderWatch Watch App */,
+			);
+			name = "GeorgianReaderWatch Watch App";
+			packageProductDependencies = (
+			);
+			productName = "GeorgianReaderWatch Watch App";
+			productReference = 47F17C042FFA63C60023CA27 /* GeorgianReaderWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		47F17C122FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17C2C2FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch Watch AppTests" */;
+			buildPhases = (
+				47F17C0F2FFA63C70023CA27 /* Sources */,
+				47F17C102FFA63C70023CA27 /* Frameworks */,
+				47F17C112FFA63C70023CA27 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47F17C152FFA63C70023CA27 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				47F17C162FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests */,
+			);
+			name = "GeorgianReaderWatch Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "GeorgianReaderWatch Watch AppTests";
+			productReference = 47F17C132FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		47F17C1C2FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47F17C2F2FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch Watch AppUITests" */;
+			buildPhases = (
+				47F17C192FFA63C70023CA27 /* Sources */,
+				47F17C1A2FFA63C70023CA27 /* Frameworks */,
+				47F17C1B2FFA63C70023CA27 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47F17C1F2FFA63C70023CA27 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				47F17C202FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests */,
+			);
+			name = "GeorgianReaderWatch Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "GeorgianReaderWatch Watch AppUITests";
+			productReference = 47F17C1D2FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +498,31 @@
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = 47F17B9B2FFA55B00023CA27;
 					};
+					47F17BD32FFA635B0023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					47F17BDF2FFA635C0023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 47F17BD32FFA635B0023CA27;
+					};
+					47F17BE92FFA635C0023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 47F17BD32FFA635B0023CA27;
+					};
+					47F17BFE2FFA63C60023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					47F17C032FFA63C60023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					47F17C122FFA63C70023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 47F17C032FFA63C60023CA27;
+					};
+					47F17C1C2FFA63C70023CA27 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 47F17C032FFA63C60023CA27;
+					};
 				};
 			};
 			buildConfigurationList = 47F17B972FFA55B00023CA27 /* Build configuration list for PBXProject "GeorgianReader" */;
@@ -195,6 +534,9 @@
 			);
 			mainGroup = 47F17B932FFA55B00023CA27;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				47F17BCF2FFA630F0023CA27 /* XCLocalSwiftPackageReference "GeorgianCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 47F17B9D2FFA55B00023CA27 /* Products */;
 			projectDirPath = "";
@@ -203,6 +545,13 @@
 				47F17B9B2FFA55B00023CA27 /* GeorgianReader */,
 				47F17BA82FFA55B10023CA27 /* GeorgianReaderTests */,
 				47F17BB22FFA55B10023CA27 /* GeorgianReaderUITests */,
+				47F17BD32FFA635B0023CA27 /* GeorgianReaderMac */,
+				47F17BDF2FFA635C0023CA27 /* GeorgianReaderMacTests */,
+				47F17BE92FFA635C0023CA27 /* GeorgianReaderMacUITests */,
+				47F17BFE2FFA63C60023CA27 /* GeorgianReaderWatch */,
+				47F17C032FFA63C60023CA27 /* GeorgianReaderWatch Watch App */,
+				47F17C122FFA63C70023CA27 /* GeorgianReaderWatch Watch AppTests */,
+				47F17C1C2FFA63C70023CA27 /* GeorgianReaderWatch Watch AppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +572,55 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		47F17BB12FFA55B10023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BD22FFA635B0023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BDE2FFA635C0023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BE82FFA635C0023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BFD2FFA63C60023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C022FFA63C60023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C112FFA63C70023CA27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C1B2FFA63C70023CA27 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +651,48 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		47F17BD02FFA635B0023CA27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BDC2FFA635C0023CA27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17BE62FFA635C0023CA27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C002FFA63C60023CA27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C0F2FFA63C70023CA27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		47F17C192FFA63C70023CA27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +705,31 @@
 			isa = PBXTargetDependency;
 			target = 47F17B9B2FFA55B00023CA27 /* GeorgianReader */;
 			targetProxy = 47F17BB42FFA55B10023CA27 /* PBXContainerItemProxy */;
+		};
+		47F17BE22FFA635C0023CA27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47F17BD32FFA635B0023CA27 /* GeorgianReaderMac */;
+			targetProxy = 47F17BE12FFA635C0023CA27 /* PBXContainerItemProxy */;
+		};
+		47F17BEC2FFA635C0023CA27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47F17BD32FFA635B0023CA27 /* GeorgianReaderMac */;
+			targetProxy = 47F17BEB2FFA635C0023CA27 /* PBXContainerItemProxy */;
+		};
+		47F17C072FFA63C60023CA27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47F17C032FFA63C60023CA27 /* GeorgianReaderWatch Watch App */;
+			targetProxy = 47F17C062FFA63C60023CA27 /* PBXContainerItemProxy */;
+		};
+		47F17C152FFA63C70023CA27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47F17C032FFA63C60023CA27 /* GeorgianReaderWatch Watch App */;
+			targetProxy = 47F17C142FFA63C70023CA27 /* PBXContainerItemProxy */;
+		};
+		47F17C1F2FFA63C70023CA27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47F17C032FFA63C60023CA27 /* GeorgianReaderWatch Watch App */;
+			targetProxy = 47F17C1E2FFA63C70023CA27 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -538,6 +1003,348 @@
 			};
 			name = Release;
 		};
+		47F17BF32FFA635C0023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderMac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		47F17BF42FFA635C0023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderMac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		47F17BF62FFA635C0023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderMacTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GeorgianReaderMac.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GeorgianReaderMac";
+			};
+			name = Debug;
+		};
+		47F17BF72FFA635C0023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderMacTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GeorgianReaderMac.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GeorgianReaderMac";
+			};
+			name = Release;
+		};
+		47F17BF92FFA635C0023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderMacUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = GeorgianReaderMac;
+			};
+			name = Debug;
+		};
+		47F17BFA2FFA635C0023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderMacUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = GeorgianReaderMac;
+			};
+			name = Release;
+		};
+		47F17C262FFA63C70023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = GeorgianReaderWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderWatch.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		47F17C272FFA63C70023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = GeorgianReaderWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderWatch.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		47F17C2A2FFA63C70023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				INFOPLIST_KEY_CFBundleDisplayName = GeorgianReaderWatch;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderWatch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		47F17C2B2FFA63C70023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				INFOPLIST_KEY_CFBundleDisplayName = GeorgianReaderWatch;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mannukremer.GeorgianReaderWatch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		47F17C2D2FFA63C70023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mannukremer.GeorgianReaderWatch-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GeorgianReaderWatch Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GeorgianReaderWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		47F17C2E2FFA63C70023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mannukremer.GeorgianReaderWatch-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GeorgianReaderWatch Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GeorgianReaderWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		47F17C302FFA63C70023CA27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mannukremer.GeorgianReaderWatch-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "GeorgianReaderWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		47F17C312FFA63C70023CA27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5U5AXC75;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mannukremer.GeorgianReaderWatch-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "GeorgianReaderWatch Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -577,7 +1384,90 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		47F17BF22FFA635C0023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17BF32FFA635C0023CA27 /* Debug */,
+				47F17BF42FFA635C0023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47F17BF52FFA635C0023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17BF62FFA635C0023CA27 /* Debug */,
+				47F17BF72FFA635C0023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47F17BF82FFA635C0023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderMacUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17BF92FFA635C0023CA27 /* Debug */,
+				47F17BFA2FFA635C0023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47F17C252FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17C262FFA63C70023CA27 /* Debug */,
+				47F17C272FFA63C70023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47F17C292FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17C2A2FFA63C70023CA27 /* Debug */,
+				47F17C2B2FFA63C70023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47F17C2C2FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17C2D2FFA63C70023CA27 /* Debug */,
+				47F17C2E2FFA63C70023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		47F17C2F2FFA63C70023CA27 /* Build configuration list for PBXNativeTarget "GeorgianReaderWatch Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47F17C302FFA63C70023CA27 /* Debug */,
+				47F17C312FFA63C70023CA27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		47F17BCF2FFA630F0023CA27 /* XCLocalSwiftPackageReference "GeorgianCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = GeorgianCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		47F17C332FFA68BF0023CA27 /* GeorgianCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 47F17BCF2FFA630F0023CA27 /* XCLocalSwiftPackageReference "GeorgianCore" */;
+			productName = GeorgianCore;
+		};
+		47F17C352FFA69160023CA27 /* GeorgianCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 47F17BCF2FFA630F0023CA27 /* XCLocalSwiftPackageReference "GeorgianCore" */;
+			productName = GeorgianCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 47F17B942FFA55B00023CA27 /* Project object */;
 }

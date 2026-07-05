@@ -1,0 +1,45 @@
+import Testing
+@testable import GeorgianCore
+
+@Suite("LetterStore")
+struct LetterStoreTests {
+    let store = LetterStore()
+
+    @Test("contains all 33 letters")
+    func allLettersCount() {
+        #expect(store.allLetters.count == 33)
+    }
+
+    @Test("letters have unique positions 1–33")
+    func uniquePositions() {
+        let positions = Set(store.allLetters.map(\.position))
+        #expect(positions == Set(1...33))
+    }
+
+    @Test("lettersByID lookup matches allLetters")
+    func lookupConsistency() {
+        for letter in store.allLetters {
+            #expect(store.lettersByID[letter.id] == letter)
+        }
+    }
+
+    @Test("randomSubset returns at most requested count")
+    func randomSubsetCount() {
+        let subset = store.randomSubset(count: 5)
+        #expect(subset.count == 5)
+    }
+
+    @Test("randomSubset excludes specified letters")
+    func randomSubsetExclusion() {
+        let excluded = Set(store.allLetters.prefix(30).map(\.id))
+        let subset = store.randomSubset(count: 5, excluding: excluded)
+        #expect(subset.allSatisfy { !excluded.contains($0.id) })
+    }
+
+    @Test("randomSubset falls back to full list when all excluded")
+    func randomSubsetFallback() {
+        let allIDs = Set(store.allLetters.map(\.id))
+        let subset = store.randomSubset(count: 5, excluding: allIDs)
+        #expect(subset.count == 5)
+    }
+}
