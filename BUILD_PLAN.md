@@ -19,19 +19,34 @@ No FSRS. No CloudKit yet. No camera. No advanced scheduling.
 
 ---
 
+## Watch Philosophy
+
+The Watch is an **ambient exposure device**, not a study tool.
+
+Primary mechanism: **Watch Face complication** — a Georgian letter or Batumi word visible all day, changing every 2–3 hours. The user glances at their watch 80+ times per day. Each glance is a passive exposure. No interaction required.
+
+Secondary mechanism: **Detail screen** — tapping the complication opens the Watch app to that item, showing Georgian text + romanization + optional audio. This is where the user can hear the pronunciation if they want to.
+
+The current tap-through card experience is a valid detail screen. It is not the primary Watch experience.
+
+---
+
 ## Build Order
 
-### Slice 1 — Watch Exposure (today) ✅ in progress
-The first visible result. Watch shows Georgian letters and Batumi words one at a time with transliteration and audio.
+### Slice 1 — Watch Detail Screen ✅ done
+Tap-through cards showing Georgian letters and Batumi words with transliteration and audio. Used as the detail view when the complication is tapped.
 
-### Slice 2 — iPhone Exposure
-iPhone shows the same content set with audio, simple tap-to-reveal interaction, and basic seen-count tracking (UserDefaults).
+### Slice 2 — Watch Face Complication ✅ done
+A WidgetKit complication that sits on the watch face all day. Shows one Georgian letter or Batumi word, cycling every 2 hours. Tapping opens the Watch detail screen to that item.
 
-### Slice 3 — Mac Menu Bar Passive Display
+### Slice 3 — iPhone Exposure
+iPhone shows the same content set with audio and simple tap-to-reveal interaction.
+
+### Slice 4 — Mac Menu Bar Passive Display
 Menu bar cycles through letters/words on a timer, phonetics fade in after 3 seconds.
 
-### Slice 4 — CloudKit Sync
-Sync the seen-count state across devices so Watch and Mac only show letters the iPhone has introduced.
+### Slice 5 — CloudKit Sync
+Sync seen-count state across devices so Watch and Mac stay aligned with iPhone.
 
 ---
 
@@ -47,22 +62,30 @@ Sync the seen-count state across devices so Watch and Mac only show letters the 
 
 ---
 
-## Manual Testing — Watch Slice
+## Manual Testing
 
-1. Open Xcode, select scheme **GeorgianReaderWatch Watch App**
-2. Choose destination **Apple Watch Series 11**
-3. Press ▶ Run
-4. Verify: Georgian letter appears immediately on launch
-5. Verify: Transliteration and letter name/context are visible
-6. Tap Next → next item appears
-7. Tap 🔊 → audio plays (works on real Watch; simulator audio may be silent)
-8. Scroll through all 15 items
+### Watch Detail Screen (Slice 1)
+1. Select scheme **GeorgianReaderWatch Watch App**, destination **Apple Watch Series 11**
+2. Press ▶ Run
+3. Georgian letter appears immediately on launch
+4. Tap to reveal → romanization and context appear
+5. Tap Next → advances to next item with haptic click
+6. 🔊 button → audio (works on real Watch; simulator usually silent)
+
+### Watch Complication (Slice 2)
+1. Select scheme **GeorgianComplicationExtension**, destination **Apple Watch Series 11**
+2. Press ▶ Run (this registers the complication with the system)
+3. Long-press the watch face in the simulator → Edit
+4. Tap a complication slot → scroll to find **Georgian Reader**
+5. Try: Circular slot (large letter), Rectangular slot (letter + romanization), Corner slot (letter with label)
+6. Exit edit mode → Georgian letter or word appears on the face
+7. Item cycles every 2 hours based on epoch time — deterministic across devices
 
 ---
 
 ## Stop Points — Ask Before Continuing
 
-- **Before Slice 4 (CloudKit):** confirm content set and interaction design are right first
+- **Before Slice 5 (CloudKit):** confirm the exposure loop feels right across all three devices first
 - **Before FSRS:** confirm 2–3 weeks of real usage data exists
 - **Before camera:** confirm the exposure loop is genuinely useful in daily life
 - **Before any backend:** confirm one of the conditions in CLAUDE.md is met
@@ -74,5 +97,5 @@ Sync the seen-count state across devices so Watch and Mac only show letters the 
 - FSRS or intelligent scheduling
 - Custom backend / API / database
 - Camera / phonetic overlay
-- Widgets, Live Activities, Siri
+- Live Activities, Siri, Spotlight
 - Full 33-letter curriculum

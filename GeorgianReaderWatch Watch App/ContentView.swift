@@ -26,6 +26,14 @@ struct ContentView: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
+        .onOpenURL { url in
+            guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+                  let itemParam = components.queryItems?.first(where: { $0.name == "item" })?.value,
+                  let idx = items.firstIndex(where: { $0.georgian == itemParam })
+            else { return }
+            currentIndex = idx
+            showRomanization = false
+        }
         .onChange(of: currentIndex) {
             showRomanization = false
         }
