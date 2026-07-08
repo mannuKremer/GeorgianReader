@@ -1,8 +1,11 @@
 import SwiftUI
+import AVFoundation
 import GeorgianCore
 
 struct MenuBarView: View {
     @Environment(FlashcardViewModel.self) private var viewModel
+    @Environment(MenuBarTicker.self) private var ticker
+    @State private var synthesizer = AVSpeechSynthesizer()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -21,6 +24,7 @@ struct MenuBarView: View {
             .padding(8)
         }
         .frame(width: 240)
+        .onAppear { viewModel.showLetter(ticker.current) }
     }
 
     @ViewBuilder
@@ -50,6 +54,15 @@ struct MenuBarView: View {
 
             if viewModel.session.isRevealed {
                 HStack(spacing: 12) {
+                    Button {
+                        if let letter = viewModel.session.currentLetter {
+                            speak(letter.romanization)
+                        }
+                    } label: {
+                        Image(systemName: "speaker.wave.2")
+                    }
+                    .buttonStyle(.bordered)
+
                     Button("Again") { viewModel.markUnknown() }
                         .buttonStyle(.bordered)
                         .tint(.orange)
@@ -65,6 +78,14 @@ struct MenuBarView: View {
         }
         .padding(16)
         .animation(.easeInOut(duration: 0.2), value: viewModel.session.isRevealed)
+    }
+
+    private func speak(_ text: String) {
+        synthesizer.stopSpeaking(at: .immediate)
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        utterance.rate = 0.3
+        synthesizer.speak(utterance)
     }
 
     private var completeContent: some View {

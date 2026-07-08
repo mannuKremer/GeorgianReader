@@ -21,6 +21,10 @@ public final class FlashcardViewModel {
         session = FlashcardSession(queue: letters)
     }
 
+    public func showLetter(_ letter: GeorgianLetter) {
+        session = FlashcardSession(queue: [letter], currentIndex: 0, isRevealed: true)
+    }
+
     public func reveal() {
         session.isRevealed = true
     }

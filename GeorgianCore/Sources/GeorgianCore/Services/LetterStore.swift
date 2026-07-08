@@ -3,6 +3,7 @@ public final class LetterStore: Sendable {
 
     public let allLetters: [GeorgianLetter]
     public let lettersByID: [String: GeorgianLetter]
+    public let frequencyOrdered: [GeorgianLetter]
 
     public init() {
         let letters: [GeorgianLetter] = [
@@ -40,8 +41,13 @@ public final class LetterStore: Sendable {
             GeorgianLetter(id: "ჯ", romanization: "j",  name: "Jani",   position: 32, exampleWord: "ჯარი",     exampleTransliteration: "jari (army)"),
             GeorgianLetter(id: "ჰ", romanization: "h",  name: "Hae",    position: 33, exampleWord: "ჰაერი",    exampleTransliteration: "haeri (air)"),
         ]
+        let byID = Dictionary(uniqueKeysWithValues: letters.map { ($0.id, $0) })
         self.allLetters = letters
-        self.lettersByID = Dictionary(uniqueKeysWithValues: letters.map { ($0.id, $0) })
+        self.lettersByID = byID
+
+        let frequencyIDs = ["ა","ე","ი","ო","ნ","რ","ს","თ","ლ","მ","უ","კ","გ","ვ","დ",
+                            "ბ","შ","ხ","ფ","ც","ჩ","წ","ტ","ჯ","ქ","ყ","ძ","ჭ","ღ","ზ","ჰ","ჟ","პ"]
+        self.frequencyOrdered = frequencyIDs.compactMap { byID[$0] }
     }
 
     public func randomSubset(count: Int, excluding excluded: Set<String> = []) -> [GeorgianLetter] {
