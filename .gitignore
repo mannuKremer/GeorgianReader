@@ -21,3 +21,6 @@ DerivedData/
 # Vim / editors
 *.swp
 *.swo
+
+# Git worktrees
+GeorgianReader-*/

@@ -6,6 +6,7 @@ struct ContentView: View {
     private let items = ExposureContent.startingSet
     @State private var currentIndex = 0
     @State private var showRomanization = false
+    @State private var synthesizer = AVSpeechSynthesizer()
 
     private var item: ExposureItem { items[currentIndex] }
 
@@ -93,7 +94,7 @@ struct ContentView: View {
     private var bottomButtons: some View {
         HStack(spacing: 12) {
             Button {
-                speak(item.romanization.replacingOccurrences(of: " · ", with: " "))
+                speak(item.georgian)
             } label: {
                 Image(systemName: "speaker.wave.2")
                     .font(.caption)
@@ -130,7 +131,7 @@ struct ContentView: View {
         utterance.voice = AVSpeechSynthesisVoice(language: "ka-GE")
             ?? AVSpeechSynthesisVoice(language: "en-US")
         utterance.rate = 0.4
-        AVSpeechSynthesizer().speak(utterance)
+        synthesizer.speak(utterance)
     }
 }
 
