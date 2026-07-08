@@ -5,18 +5,15 @@ struct FlashcardView: View {
     @Environment(FlashcardViewModel.self) private var viewModel
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 32) {
-                if viewModel.session.isComplete {
-                    SessionCompleteView(viewModel: viewModel)
-                } else {
-                    cardContent
-                    actionButtons
-                }
+        VStack(spacing: 32) {
+            if viewModel.session.isComplete {
+                SessionCompleteView(viewModel: viewModel)
+            } else {
+                cardContent
+                actionButtons
             }
-            .padding()
-            .navigationTitle("Flashcard")
         }
+        .padding()
     }
 
     @ViewBuilder

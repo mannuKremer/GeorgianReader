@@ -4,8 +4,8 @@ import GeorgianCore
 struct IOSRootView: View {
     var body: some View {
         TabView {
-            FlashcardView()
-                .tabItem { Label("Flashcard", systemImage: "rectangle.stack") }
+            PracticeView()
+                .tabItem { Label("Practice", systemImage: "rectangle.stack") }
 
             AlphabetBrowserView()
                 .tabItem { Label("Alphabet", systemImage: "character") }
@@ -20,4 +20,6 @@ struct IOSRootView: View {
     IOSRootView()
         .environment(FlashcardViewModel())
         .environment(AlphabetViewModel())
+        .environment(QuizViewModel())
+        .environment(MatchViewModel())
 }
