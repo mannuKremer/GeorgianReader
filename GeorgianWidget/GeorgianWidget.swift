@@ -57,10 +57,18 @@ struct GeorgianWidgetEntryView: View {
         switch family {
         case .systemMedium:
             mediumView
+        case .accessoryCircular:
+            circularView
+        case .accessoryRectangular:
+            rectangularView
+        case .accessoryInline:
+            Text("\(entry.letter.id) · \(entry.letter.romanization)")
         default:
             smallView
         }
     }
+
+    // MARK: Home screen
 
     // Small: the letter dominates; the romanization is a quiet hint below.
     private var smallView: some View {
@@ -100,6 +108,45 @@ struct GeorgianWidgetEntryView: View {
         }
         .padding(.horizontal, 4)
     }
+
+    // MARK: Lock screen
+
+    // Circular: large letter only — tap area is small, keep it legible.
+    private var circularView: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+            Text(entry.letter.id)
+                .font(.system(size: 36, weight: .bold))
+                .minimumScaleFactor(0.6)
+        }
+    }
+
+    // Rectangular: letter big on the left, name + romanization on the right.
+    private var rectangularView: some View {
+        GeometryReader { geo in
+            let large = geo.size.height > 62
+            HStack(alignment: .center, spacing: 12) {
+                Text(entry.letter.id)
+                    .font(.system(size: large ? 62 : 44, weight: .bold))
+                    .lineLimit(1)
+
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(entry.letter.name)
+                        .font(.system(size: large ? 14 : 11, weight: .medium))
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
+                    Spacer(minLength: large ? 6 : 2)
+                    Text(entry.letter.romanization)
+                        .font(.system(size: large ? 52 : 36, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            }
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .leading)
+        }
+    }
 }
 
 struct GeorgianWidget: Widget {
@@ -113,7 +160,10 @@ struct GeorgianWidget: Widget {
         }
         .configurationDisplayName("Georgian Letter")
         .description("A Georgian letter with its sound, changing every 2 hours.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([
+            .systemSmall, .systemMedium,
+            .accessoryCircular, .accessoryRectangular, .accessoryInline
+        ])
     }
 
     private func deepLinkURL(for letter: GeorgianLetter) -> URL? {
@@ -121,6 +171,8 @@ struct GeorgianWidget: Widget {
         return URL(string: "georgiareader://letter?id=\(encoded)")
     }
 }
+
+// MARK: Previews
 
 #Preview(as: .systemSmall) {
     GeorgianWidget()
@@ -130,6 +182,20 @@ struct GeorgianWidget: Widget {
 }
 
 #Preview(as: .systemMedium) {
+    GeorgianWidget()
+} timeline: {
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15])
+}
+
+#Preview(as: .accessoryCircular) {
+    GeorgianWidget()
+} timeline: {
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15])
+}
+
+#Preview(as: .accessoryRectangular) {
     GeorgianWidget()
 } timeline: {
     LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
