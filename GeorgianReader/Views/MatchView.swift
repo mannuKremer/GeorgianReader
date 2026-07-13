@@ -39,11 +39,22 @@ struct MatchView: View {
             }
         }
         .padding()
+        .sensoryFeedback(trigger: viewModel.session.flashingWrongItemIDs) { _, newIDs in
+            newIDs.isEmpty ? nil : .error
+        }
+        .sensoryFeedback(trigger: viewModel.lastMatchedLetter) { _, matched in
+            matched != nil ? .impact(weight: .light) : nil
+        }
+        .onChange(of: viewModel.lastMatchedLetter) { _, matched in
+            if let matched {
+                SpeechService.shared.speak(letter: matched)
+            }
+        }
     }
 
     private func cardState(for item: MatchItem, isLeft: Bool) -> MatchCardState {
         if item.isMatched { return .matched }
-        if viewModel.session.flashingWrongPairIDs.contains(item.letterID) { return .flashWrong }
+        if viewModel.session.flashingWrongItemIDs.contains(item.id) { return .flashWrong }
         let selectedID = isLeft ? viewModel.session.selectedLeftID : viewModel.session.selectedRightID
         if selectedID == item.letterID { return .selected }
         return .idle

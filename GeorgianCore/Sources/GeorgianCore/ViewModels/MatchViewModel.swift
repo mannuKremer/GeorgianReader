@@ -1,9 +1,12 @@
+import Foundation
 import Observation
 
 @MainActor
 @Observable
 public final class MatchViewModel {
     public var session: MatchSession = MatchSession()
+    /// The most recently matched letter, for the view to confirm with audio/haptics.
+    public private(set) var lastMatchedLetter: GeorgianLetter?
 
     private var flashTask: Task<Void, Never>?
     private let store: LetterStore
@@ -24,16 +27,17 @@ public final class MatchViewModel {
         let leftItems  = letters.map { MatchItem(letterID: $0.id, display: $0.id) }.shuffled()
         let rightItems = letters.map { MatchItem(letterID: $0.id, display: $0.romanization) }.shuffled()
         session = MatchSession(leftItems: leftItems, rightItems: rightItems)
+        lastMatchedLetter = nil
     }
 
     public func selectLeft(_ item: MatchItem) {
-        guard !item.isMatched, !session.flashingWrongPairIDs.contains(item.letterID) else { return }
+        guard !item.isMatched, session.flashingWrongItemIDs.isEmpty else { return }
         session.selectedLeftID = item.letterID
         checkForMatch()
     }
 
     public func selectRight(_ item: MatchItem) {
-        guard !item.isMatched, !session.flashingWrongPairIDs.contains(item.letterID) else { return }
+        guard !item.isMatched, session.flashingWrongItemIDs.isEmpty else { return }
         session.selectedRightID = item.letterID
         checkForMatch()
     }
@@ -63,15 +67,25 @@ public final class MatchViewModel {
         }
         if let letter = store.lettersByID[letterID] {
             tracker.markMastered(letter)
+            lastMatchedLetter = letter
         }
     }
 
     private func flashWrongPair(leftID: String, rightID: String) {
-        session.flashingWrongPairIDs = [leftID, rightID]
+        // Flash only the two cards the user actually tapped, identified by
+        // item UUID — the correct counterparts must not react at all.
+        var flashing = Set<UUID>()
+        if let left = session.leftItems.first(where: { $0.letterID == leftID }) {
+            flashing.insert(left.id)
+        }
+        if let right = session.rightItems.first(where: { $0.letterID == rightID }) {
+            flashing.insert(right.id)
+        }
+        session.flashingWrongItemIDs = flashing
         flashTask?.cancel()
         flashTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(600))
-            self?.session.flashingWrongPairIDs = []
+            self?.session.flashingWrongItemIDs = []
             self?.session.selectedLeftID = nil
             self?.session.selectedRightID = nil
             self?.flashTask = nil

@@ -21,6 +21,11 @@ public final class FlashcardViewModel {
         session = FlashcardSession(queue: letters)
     }
 
+    public func resetProgress() {
+        tracker.resetProgress()
+        startSession()
+    }
+
     public func showLetter(_ letter: GeorgianLetter) {
         session = FlashcardSession(queue: [letter], currentIndex: 0, isRevealed: true)
     }

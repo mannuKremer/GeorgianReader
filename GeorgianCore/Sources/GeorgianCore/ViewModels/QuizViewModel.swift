@@ -1,8 +1,12 @@
 import Observation
 
 public enum QuizAnswerState: Sendable, Equatable {
-    case unanswered
-    case answered(chosen: String)
+    /// Still answering. Wrong attempts stay visible and disabled; the user keeps trying.
+    case answering(wrongAttempts: Set<String>)
+    /// The correct option was chosen. `firstTry` drives scoring and mastery.
+    case correct(firstTry: Bool)
+
+    public static let unanswered = QuizAnswerState.answering(wrongAttempts: [])
 }
 
 @MainActor
@@ -35,17 +39,27 @@ public final class QuizViewModel {
     }
 
     public func selectOption(_ romanization: String) {
-        guard answerState == .unanswered, let question = session.currentQuestion else { return }
-        answerState = .answered(chosen: romanization)
+        guard case .answering(let wrongAttempts) = answerState,
+              let question = session.currentQuestion,
+              !wrongAttempts.contains(romanization) else { return }
+
         if question.isCorrect(romanization) {
-            session.correctCount += 1
-            tracker.markMastered(question.letter)
+            let firstTry = wrongAttempts.isEmpty
+            answerState = .correct(firstTry: firstTry)
+            if firstTry {
+                session.correctCount += 1
+                tracker.markMastered(question.letter)
+            }
+            advanceTask = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(1000))
+                self?.advance()
+            }
         } else {
-            tracker.markUnknown(question.letter)
-        }
-        advanceTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(800))
-            self?.advance()
+            // Seen but not known — demote once, on the first miss.
+            if wrongAttempts.isEmpty {
+                tracker.markUnknown(question.letter)
+            }
+            answerState = .answering(wrongAttempts: wrongAttempts.union([romanization]))
         }
     }
 

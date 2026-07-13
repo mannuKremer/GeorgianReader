@@ -19,7 +19,9 @@ public struct MatchSession: Sendable {
     public var rightItems: [MatchItem]
     public var selectedLeftID: String?
     public var selectedRightID: String?
-    public var flashingWrongPairIDs: Set<String>
+    /// Keyed by MatchItem.id (not letterID) so a wrong guess flashes only
+    /// the two tapped cards — never their correct counterparts.
+    public var flashingWrongItemIDs: Set<UUID>
 
     public var isComplete: Bool { leftItems.allSatisfy { $0.isMatched } }
 
@@ -28,12 +30,12 @@ public struct MatchSession: Sendable {
         rightItems: [MatchItem] = [],
         selectedLeftID: String? = nil,
         selectedRightID: String? = nil,
-        flashingWrongPairIDs: Set<String> = []
+        flashingWrongItemIDs: Set<UUID> = []
     ) {
         self.leftItems = leftItems
         self.rightItems = rightItems
         self.selectedLeftID = selectedLeftID
         self.selectedRightID = selectedRightID
-        self.flashingWrongPairIDs = flashingWrongPairIDs
+        self.flashingWrongItemIDs = flashingWrongItemIDs
     }
 }

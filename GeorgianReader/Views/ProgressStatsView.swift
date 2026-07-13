@@ -24,7 +24,7 @@ struct ProgressStatsView: View {
 
                 Section {
                     Button("Reset Progress", role: .destructive) {
-                        viewModel.startSession()
+                        viewModel.resetProgress()
                     }
                 }
             }

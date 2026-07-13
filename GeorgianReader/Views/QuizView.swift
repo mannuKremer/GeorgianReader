@@ -13,6 +13,21 @@ struct QuizView: View {
             }
         }
         .padding()
+        .sensoryFeedback(trigger: viewModel.answerState) { _, newState in
+            switch newState {
+            case .correct:
+                return .success
+            case .answering(let wrongAttempts) where !wrongAttempts.isEmpty:
+                return .error
+            default:
+                return nil
+            }
+        }
+        .onChange(of: viewModel.answerState) { _, newState in
+            if case .correct = newState, let question = viewModel.session.currentQuestion {
+                SpeechService.shared.speak(letter: question.letter)
+            }
+        }
     }
 
     @ViewBuilder
@@ -43,12 +58,10 @@ struct QuizView: View {
 
     private func buttonState(for romanization: String, question: QuizQuestion) -> OptionButtonState {
         switch viewModel.answerState {
-        case .unanswered:
-            return .idle
-        case .answered(let chosen):
-            if romanization == question.correctRomanization { return .correct }
-            if romanization == chosen { return .wrong }
-            return .dimmed
+        case .answering(let wrongAttempts):
+            return wrongAttempts.contains(romanization) ? .wrong : .idle
+        case .correct:
+            return romanization == question.correctRomanization ? .correct : .dimmed
         }
     }
 }
@@ -63,26 +76,34 @@ private struct OptionButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Text(romanization)
-                .font(.title2.bold())
-                .frame(maxWidth: .infinity)
-                .frame(height: 60)
+        Group {
+            // Correct and wrong get filled, saturated buttons so the
+            // feedback is unmissable; idle stays a quiet bordered button.
+            switch state {
+            case .correct:
+                Button(action: action) { label }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.green)
+            case .wrong:
+                Button(action: action) { label }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.red)
+            case .idle, .dimmed:
+                Button(action: action) { label }
+                    .buttonStyle(.bordered)
+                    .tint(.primary)
+            }
         }
-        .buttonStyle(.bordered)
-        .tint(tintColor)
         .opacity(state == .dimmed ? 0.4 : 1.0)
         .disabled(state != .idle)
         .animation(.easeInOut(duration: 0.2), value: state)
     }
 
-    private var tintColor: Color {
-        switch state {
-        case .idle:    return .primary
-        case .correct: return .green
-        case .wrong:   return .red
-        case .dimmed:  return .secondary
-        }
+    private var label: some View {
+        Text(romanization)
+            .font(.title2.bold())
+            .frame(maxWidth: .infinity)
+            .frame(height: 60)
     }
 }
 

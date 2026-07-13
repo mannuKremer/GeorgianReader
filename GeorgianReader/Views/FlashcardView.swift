@@ -14,6 +14,11 @@ struct FlashcardView: View {
             }
         }
         .padding()
+        .onChange(of: viewModel.session.isRevealed) { _, revealed in
+            if revealed, let letter = viewModel.session.currentLetter {
+                SpeechService.shared.speak(letter: letter)
+            }
+        }
     }
 
     @ViewBuilder
@@ -28,8 +33,18 @@ struct FlashcardView: View {
 
                 if viewModel.session.isRevealed {
                     VStack(spacing: 8) {
-                        Text(letter.romanization)
-                            .font(.largeTitle.bold())
+                        HStack(spacing: 12) {
+                            Text(letter.romanization)
+                                .font(.largeTitle.bold())
+                            Button {
+                                SpeechService.shared.speak(letter: letter)
+                            } label: {
+                                Image(systemName: "speaker.wave.2.fill")
+                                    .font(.title3)
+                            }
+                            .buttonStyle(.bordered)
+                            .clipShape(Circle())
+                        }
                         Text(letter.name)
                             .font(.title3)
                             .foregroundStyle(.secondary)

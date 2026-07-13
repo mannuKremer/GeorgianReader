@@ -208,7 +208,7 @@ Each platform has a distinct pedagogical role. The experience is not duplicated 
 
 ### iPhone — The Studio
 
-The iPhone is where new learning happens and where deep practice occurs. It is the only platform with sessions.
+The iPhone is where new learning happens and where deep practice occurs. It is the only platform with sessions. It also carries its own ambient layer: the home screen widget (see Widgets below) provides passive letter exposure between sessions — active learning in the app, quiet reinforcement on the home screen.
 
 **Timed Recognition Drills** (primary mechanic)
 A Georgian letter or word appears. Two or three transliteration options appear. The user taps the correct one. The system measures response time in milliseconds. This is perceptual learning training.
@@ -312,11 +312,15 @@ Notifications become aware of context over time. Near a restaurant → a food wo
 
 ### Widgets
 
+The home screen widget is the iPhone's passive exposure layer — the counterpart to the Watch complication and the Mac menu bar. The iPhone app itself is the active training ground; the widget quietly exposes the current letter without asking for anything.
+
+**Home Screen small and medium — implemented:** A Georgian letter from the shared GeorgianCore curriculum, rotating every two hours on the same schedule as the Watch complication and Mac menu bar (so every ambient surface shows the same letter at the same moment). The small widget shows the letter with its romanization as a quiet hint; the medium widget adds the letter name, romanization, and an example word. Tapping the widget deep-links into that letter's detail view in the iPhone app, where pronunciation plays.
+
+**Future widgets:**
+
 **Home Screen (large):** Word of the Day — a Batumi word or place name, its phonetics. Changes every morning.
 
 **Home Screen (medium):** Reading speed trend — a sparkline of response time over 7 days. Honest, biological progress.
-
-**Home Screen (small):** Single letter with romanization. Changes every few hours.
 
 **Lock Screen:** A single Georgian letter or short word. Visible every time the user checks the time.
 
@@ -498,6 +502,7 @@ See Georgian on iPhone → hear it pronounced → Watch and Mac show the same le
 - Two interaction modes: passive reading (see letter → hear sound → see romanization) and simple recognition (see letter → tap the correct sound from two options)
 - Audio plays automatically on reveal
 - Basic local log of what has been seen and how many times
+- Home screen widget (small and medium): the current letter with its romanization, sourced from shared GeorgianCore data, rotating every two hours in sync with the Watch complication and Mac menu bar, deep-linking into the letter's detail view
 
 ### Apple Watch
 
@@ -523,7 +528,7 @@ See Georgian on iPhone → hear it pronounced → Watch and Mac show the same le
 - Camera / phonetic overlay
 - Timed recognition drills with millisecond measurement
 - Reading speed graph
-- Widgets, Lock Screen, Live Activities
+- Lock Screen widgets and Live Activities (the home screen letter widget is implemented — see Widgets)
 - Location-aware notifications
 - Full 33-letter curriculum
 
@@ -533,7 +538,7 @@ See Georgian on iPhone → hear it pronounced → Watch and Mac show the same le
 2. Timed recognition drills + reading speed graph
 3. Full 33-letter curriculum
 4. FSRS scheduling (requires 2–3 weeks of real usage data to calibrate)
-5. Widgets and Lock Screen extensions
+5. Remaining widgets (Word of the Day, reading speed trend) and Lock Screen extensions
 6. Location-aware notifications
 
 ---

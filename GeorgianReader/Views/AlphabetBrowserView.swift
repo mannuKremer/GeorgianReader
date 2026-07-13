@@ -72,8 +72,18 @@ private struct LetterDetailView: View {
                 .font(.system(size: 100, weight: .light))
 
             VStack(spacing: 8) {
-                Text(letter.romanization)
-                    .font(.largeTitle.bold())
+                HStack(spacing: 12) {
+                    Text(letter.romanization)
+                        .font(.largeTitle.bold())
+                    Button {
+                        SpeechService.shared.speak(letter: letter)
+                    } label: {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .font(.title3)
+                    }
+                    .buttonStyle(.bordered)
+                    .clipShape(Circle())
+                }
                 Text(letter.name)
                     .font(.title3)
                     .foregroundStyle(.secondary)
@@ -99,5 +109,8 @@ private struct LetterDetailView: View {
             }
         }
         .padding(32)
+        .onAppear {
+            SpeechService.shared.speak(letter: letter)
+        }
     }
 }
