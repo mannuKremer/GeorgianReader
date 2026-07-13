@@ -7,11 +7,13 @@
 
 import WidgetKit
 import SwiftUI
+import AppIntents
 import GeorgianCore
 
 struct LetterEntry: TimelineEntry {
     let date: Date
     let letter: GeorgianLetter
+    let isRevealed: Bool
 }
 
 struct Provider: TimelineProvider {
@@ -21,11 +23,13 @@ struct Provider: TimelineProvider {
     private static let intervalSeconds: TimeInterval = 2 * 3600
 
     func placeholder(in context: Context) -> LetterEntry {
-        LetterEntry(date: Date(), letter: letterForDate(Date()))
+        let (letter, revealed) = letterAndReveal(for: Date())
+        return LetterEntry(date: Date(), letter: letter, isRevealed: revealed)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (LetterEntry) -> Void) {
-        completion(LetterEntry(date: Date(), letter: letterForDate(Date())))
+        let (letter, revealed) = letterAndReveal(for: Date())
+        completion(LetterEntry(date: Date(), letter: letter, isRevealed: revealed))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<LetterEntry>) -> Void) {
@@ -36,16 +40,23 @@ struct Provider: TimelineProvider {
         // 24 hours of entries (12 slots × 2 hours)
         let entries: [LetterEntry] = (0..<12).map { i in
             let entryDate = currentSlotStart.addingTimeInterval(TimeInterval(i) * interval)
-            return LetterEntry(date: entryDate, letter: letterForDate(entryDate))
+            let (letter, revealed) = letterAndReveal(for: entryDate)
+            return LetterEntry(date: entryDate, letter: letter, isRevealed: revealed)
         }
 
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 
-    private func letterForDate(_ date: Date) -> GeorgianLetter {
+    // Combines the natural time slot with the user's manual "Next" taps, and
+    // marks the entry revealed only if the user tapped Reveal on this exact
+    // letter — so a new letter (via time or Next) always starts hidden again.
+    private func letterAndReveal(for date: Date) -> (GeorgianLetter, Bool) {
         let sequence = LetterStore.shared.frequencyOrdered
         let slot = Int(date.timeIntervalSince1970 / Self.intervalSeconds)
-        return sequence[slot % sequence.count]
+        let index = (slot + WidgetInteractionState.manualOffset) % sequence.count
+        let letter = sequence[(index + sequence.count) % sequence.count]
+        let revealed = WidgetInteractionState.revealedLetterID == letter.id
+        return (letter, revealed)
     }
 }
 
@@ -88,47 +99,57 @@ struct GeorgianWidgetEntryView: View {
         }
     }
 
-    // MARK: Lock screen card — medium (also renders on home screen)
+    // MARK: Interactive lock screen card — medium (also works on home screen)
 
-    // Large letter as the focal point, romanization as a subtle hint,
-    // letter name as quiet context. Generous whitespace, no clutter.
-    // This is the view that surfaces as the YAZIO-style card on the
-    // iOS 26 lock screen when mounting style is .elevated.
+    // The big glyph is the focal point. The sound stays hidden until the user
+    // taps Reveal (active recall), then Next moves on. This is the YAZIO-style
+    // raised card on the iOS 26 lock screen when mounting style is .elevated.
     private var lockScreenCardView: some View {
-        HStack(alignment: .center, spacing: 0) {
+        HStack(alignment: .center, spacing: 12) {
             // Left: massive Georgian glyph
             Text(entry.letter.id)
-                .font(.system(size: 110, weight: .thin))
+                .font(.system(size: 96, weight: .thin))
                 .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, alignment: .center)
+                .frame(maxWidth: .infinity)
 
-            // Right: romanization large + name + example small
-            VStack(alignment: .leading, spacing: 4) {
-                Spacer()
+            // Right: hidden prompt or revealed answer, plus action buttons
+            VStack(alignment: .leading, spacing: 6) {
+                if entry.isRevealed {
+                    Text(entry.letter.romanization)
+                        .font(.system(size: 44, weight: .semibold))
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text(entry.letter.name)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                } else {
+                    Text("What sound?")
+                        .font(.title3.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
 
-                Text(entry.letter.romanization)
-                    .font(.system(size: 52, weight: .semibold))
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
+                HStack(spacing: 8) {
+                    if !entry.isRevealed {
+                        Button(intent: RevealLetterIntent(letterID: entry.letter.id)) {
+                            Label("Reveal", systemImage: "eye.fill")
+                                .font(.caption.bold())
+                        }
+                        .tint(.accentColor)
+                    }
 
-                Text(entry.letter.name)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-
-                Spacer()
-
-                Text(entry.letter.exampleWord)
-                    .font(.subheadline)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
-                Text(entry.letter.exampleTransliteration)
-                    .font(.caption2)
-                    .foregroundStyle(.quaternary)
-                    .lineLimit(1)
+                    Button(intent: NextLetterIntent()) {
+                        Label("Next", systemImage: "chevron.right")
+                            .font(.caption.bold())
+                            .labelStyle(.titleAndIcon)
+                    }
+                    .tint(.secondary)
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, 4)
         }
     }
 
@@ -204,27 +225,28 @@ struct GeorgianWidget: Widget {
 #Preview(as: .systemSmall) {
     GeorgianWidget()
 } timeline: {
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15])
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0], isRevealed: false)
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15], isRevealed: false)
 }
 
 #Preview(as: .systemMedium) {
     GeorgianWidget()
 } timeline: {
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15])
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0], isRevealed: false)
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0], isRevealed: true)
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15], isRevealed: false)
 }
 
 #Preview(as: .accessoryCircular) {
     GeorgianWidget()
 } timeline: {
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15])
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0], isRevealed: false)
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15], isRevealed: false)
 }
 
 #Preview(as: .accessoryRectangular) {
     GeorgianWidget()
 } timeline: {
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0])
-    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15])
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[0], isRevealed: false)
+    LetterEntry(date: .now, letter: LetterStore.shared.frequencyOrdered[15], isRevealed: false)
 }
