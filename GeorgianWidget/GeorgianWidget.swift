@@ -183,14 +183,14 @@ struct GeorgianWidget: Widget {
         }
         .configurationDisplayName("Georgian Letter")
         .description("A Georgian letter with its sound, changing every 2 hours.")
+        // systemSmall/systemMedium are Lock Screen-available by default on
+        // iOS 26 (no opt-in modifier exists; availability is only ever removed
+        // via disfavoredLocations, which we don't use). So the same card the
+        // user places on the Home Screen can also be added below the clock.
         .supportedFamilies([
             .systemSmall, .systemMedium,
             .accessoryCircular, .accessoryRectangular, .accessoryInline
         ])
-        // .elevated: the Liquid Glass raised-card look on the iOS 26 lock screen.
-        // .recessed: the inset style (e.g. StandBy).
-        // Declaring both lets the system place the widget wherever the user wants.
-        .supportedMountingStyles([.elevated, .recessed])
     }
 
     private func deepLinkURL(for letter: GeorgianLetter) -> URL? {
