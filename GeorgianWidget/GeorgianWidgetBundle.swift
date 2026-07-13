@@ -12,5 +12,6 @@ import SwiftUI
 struct GeorgianWidgetBundle: WidgetBundle {
     var body: some Widget {
         GeorgianWidget()
+        GeorgianLiveActivity()
     }
 }

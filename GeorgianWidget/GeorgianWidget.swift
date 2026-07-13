@@ -43,9 +43,7 @@ struct Provider: TimelineProvider {
     }
 
     private func letterForDate(_ date: Date) -> GeorgianLetter {
-        let sequence = LetterStore.shared.frequencyOrdered
-        let slot = Int(date.timeIntervalSince1970 / Self.intervalSeconds)
-        return sequence[slot % sequence.count]
+        LetterStore.shared.currentSlotLetter(at: date, interval: Self.intervalSeconds)
     }
 }
 
@@ -58,11 +56,7 @@ struct GeorgianWidgetEntryView: View {
         case .systemSmall:
             smallView
         case .systemMedium:
-            // On the home screen this is the dense info card.
-            // On the iOS 26 lock screen (elevated mounting) this same view
-            // renders inside the Liquid Glass card — letter-dominant layout
-            // works well in both contexts.
-            lockScreenCardView
+            LetterCardView(letter: entry.letter)
         case .accessoryCircular:
             circularView
         case .accessoryRectangular:
@@ -85,50 +79,6 @@ struct GeorgianWidgetEntryView: View {
             Text(entry.letter.romanization)
                 .font(.headline)
                 .foregroundStyle(.tertiary)
-        }
-    }
-
-    // MARK: Lock screen card — medium (also renders on home screen)
-
-    // Large letter as the focal point, romanization as a subtle hint,
-    // letter name as quiet context. Generous whitespace, no clutter.
-    // This is the view that surfaces as the YAZIO-style card on the
-    // iOS 26 lock screen when mounting style is .elevated.
-    private var lockScreenCardView: some View {
-        HStack(alignment: .center, spacing: 0) {
-            // Left: massive Georgian glyph
-            Text(entry.letter.id)
-                .font(.system(size: 110, weight: .thin))
-                .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, alignment: .center)
-
-            // Right: romanization large + name + example small
-            VStack(alignment: .leading, spacing: 4) {
-                Spacer()
-
-                Text(entry.letter.romanization)
-                    .font(.system(size: 52, weight: .semibold))
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-
-                Text(entry.letter.name)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-
-                Spacer()
-
-                Text(entry.letter.exampleWord)
-                    .font(.subheadline)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
-                Text(entry.letter.exampleTransliteration)
-                    .font(.caption2)
-                    .foregroundStyle(.quaternary)
-                    .lineLimit(1)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, 4)
         }
     }
 

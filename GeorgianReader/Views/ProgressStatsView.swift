@@ -3,6 +3,7 @@ import GeorgianCore
 
 struct ProgressStatsView: View {
     @Environment(FlashcardViewModel.self) private var viewModel
+    @State private var showOnLockScreen = LiveActivityController.isRunning
 
     var body: some View {
         NavigationStack {
@@ -13,6 +14,21 @@ struct ProgressStatsView: View {
 
                     LabeledContent("Mastered", value: "\(viewModel.progress.masteredLetterIDs.count) / 33")
                     LabeledContent("Seen", value: "\(viewModel.progress.seenLetterIDs.count) / 33")
+                }
+
+                Section {
+                    Toggle("Show today's letter on the Lock Screen", isOn: $showOnLockScreen)
+                } header: {
+                    Text("Lock Screen")
+                } footer: {
+                    Text("Shows the current letter as a card on the Lock Screen and in the Dynamic Island. It refreshes when you open the app.")
+                }
+                .onChange(of: showOnLockScreen) { _, isOn in
+                    if isOn {
+                        LiveActivityController.start()
+                    } else {
+                        Task { await LiveActivityController.stop() }
+                    }
                 }
 
                 Section("Sessions") {

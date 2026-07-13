@@ -1,3 +1,5 @@
+import Foundation
+
 public final class LetterStore: Sendable {
     public static let shared = LetterStore()
 
@@ -54,5 +56,15 @@ public final class LetterStore: Sendable {
         let candidates = allLetters.filter { !excluded.contains($0.id) }
         let pool = candidates.isEmpty ? allLetters : candidates
         return Array(pool.shuffled().prefix(count))
+    }
+
+    /// The frequency-ordered letter for a given moment, cycling every `interval`
+    /// seconds on the epoch clock. Single source of truth for the ambient
+    /// rotation shared by the widget, the Live Activity, and (conceptually) the
+    /// Mac menu bar and Watch complication.
+    public func currentSlotLetter(at date: Date = Date(), interval: TimeInterval = 2 * 3600) -> GeorgianLetter {
+        let count = frequencyOrdered.count
+        let slot = Int(date.timeIntervalSince1970 / interval)
+        return frequencyOrdered[((slot % count) + count) % count]
     }
 }
