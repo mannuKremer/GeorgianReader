@@ -55,8 +55,14 @@ struct GeorgianWidgetEntryView: View {
 
     var body: some View {
         switch family {
+        case .systemSmall:
+            smallView
         case .systemMedium:
-            mediumView
+            // On the home screen this is the dense info card.
+            // On the iOS 26 lock screen (elevated mounting) this same view
+            // renders inside the Liquid Glass card — letter-dominant layout
+            // works well in both contexts.
+            lockScreenCardView
         case .accessoryCircular:
             circularView
         case .accessoryRectangular:
@@ -68,9 +74,9 @@ struct GeorgianWidgetEntryView: View {
         }
     }
 
-    // MARK: Home screen
+    // MARK: Home screen — small
 
-    // Small: the letter dominates; the romanization is a quiet hint below.
+    // Small: letter dominates, romanization is a quiet hint below.
     private var smallView: some View {
         VStack(spacing: 4) {
             Text(entry.letter.id)
@@ -82,36 +88,53 @@ struct GeorgianWidgetEntryView: View {
         }
     }
 
-    // Medium: letter on the left, full context on the right.
-    private var mediumView: some View {
-        HStack(spacing: 20) {
-            Text(entry.letter.id)
-                .font(.system(size: 80, weight: .light))
-                .minimumScaleFactor(0.6)
-                .frame(maxWidth: .infinity)
+    // MARK: Lock screen card — medium (also renders on home screen)
 
-            VStack(alignment: .leading, spacing: 6) {
-                Text(entry.letter.name)
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+    // Large letter as the focal point, romanization as a subtle hint,
+    // letter name as quiet context. Generous whitespace, no clutter.
+    // This is the view that surfaces as the YAZIO-style card on the
+    // iOS 26 lock screen when mounting style is .elevated.
+    private var lockScreenCardView: some View {
+        HStack(alignment: .center, spacing: 0) {
+            // Left: massive Georgian glyph
+            Text(entry.letter.id)
+                .font(.system(size: 110, weight: .thin))
+                .minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity, alignment: .center)
+
+            // Right: romanization large + name + example small
+            VStack(alignment: .leading, spacing: 4) {
+                Spacer()
+
                 Text(entry.letter.romanization)
-                    .font(.system(size: 40, weight: .bold))
+                    .font(.system(size: 52, weight: .semibold))
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+
+                Text(entry.letter.name)
+                    .font(.callout)
                     .foregroundStyle(.secondary)
-                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+
+                Spacer()
+
                 Text(entry.letter.exampleWord)
-                    .font(.body)
+                    .font(.subheadline)
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
                 Text(entry.letter.exampleTransliteration)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.caption2)
+                    .foregroundStyle(.quaternary)
+                    .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.trailing, 4)
         }
-        .padding(.horizontal, 4)
     }
 
-    // MARK: Lock screen
+    // MARK: Lock screen accessory widgets
 
-    // Circular: large letter only — tap area is small, keep it legible.
+    // Circular: single letter — legible at the smallest slot.
     private var circularView: some View {
         ZStack {
             AccessoryWidgetBackground()
@@ -164,6 +187,10 @@ struct GeorgianWidget: Widget {
             .systemSmall, .systemMedium,
             .accessoryCircular, .accessoryRectangular, .accessoryInline
         ])
+        // .elevated: the Liquid Glass raised-card look on the iOS 26 lock screen.
+        // .recessed: the inset style (e.g. StandBy).
+        // Declaring both lets the system place the widget wherever the user wants.
+        .supportedMountingStyles([.elevated, .recessed])
     }
 
     private func deepLinkURL(for letter: GeorgianLetter) -> URL? {
