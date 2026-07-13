@@ -56,7 +56,7 @@ struct MenuBarView: View {
                 HStack(spacing: 12) {
                     Button {
                         if let letter = viewModel.session.currentLetter {
-                            speak(letter.romanization)
+                            speak(letter.id)
                         }
                     } label: {
                         Image(systemName: "speaker.wave.2")
@@ -80,10 +80,13 @@ struct MenuBarView: View {
         .animation(.easeInOut(duration: 0.2), value: viewModel.session.isRevealed)
     }
 
+    // Speak the Georgian glyph with the ka-GE voice, or stay silent if that
+    // voice isn't installed — never the English romanization or an en-US voice.
     private func speak(_ text: String) {
+        guard let voice = AVSpeechSynthesisVoice(language: "ka-GE") else { return }
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        utterance.voice = voice
         utterance.rate = 0.3
         synthesizer.speak(utterance)
     }

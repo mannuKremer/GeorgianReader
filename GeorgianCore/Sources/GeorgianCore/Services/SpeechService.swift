@@ -20,29 +20,28 @@ public final class SpeechService {
     /// Whether a native Georgian voice is installed on this device.
     public var hasGeorgianVoice: Bool { georgianVoice != nil }
 
-    /// Pronounce a letter: the Georgian sound if a ka-GE voice exists,
-    /// otherwise fall back to the romanization in English.
+    /// Pronounce a letter's Georgian glyph. Audio teaches Georgian pronunciation,
+    /// so we always speak the Georgian text — never the romanization.
     public func speak(letter: GeorgianLetter) {
-        if georgianVoice != nil {
-            speak(text: letter.id, voice: georgianVoice)
-        } else {
-            speak(text: letter.romanization, voice: AVSpeechSynthesisVoice(language: "en-US"))
-        }
+        speakGeorgian(letter.id)
     }
 
     /// Pronounce a Georgian word or phrase.
     public func speak(word: String) {
-        speak(text: word, voice: georgianVoice ?? AVSpeechSynthesisVoice(language: "en-US"))
+        speakGeorgian(word)
     }
 
     public func stop() {
         synthesizer.stopSpeaking(at: .immediate)
     }
 
-    private func speak(text: String, voice: AVSpeechSynthesisVoice?) {
+    /// Speak Georgian text with the ka-GE voice. If that voice isn't installed,
+    /// stay silent — we never fall back to an English voice or English text.
+    private func speakGeorgian(_ text: String) {
+        guard let georgianVoice else { return }
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = voice
+        utterance.voice = georgianVoice
         utterance.rate = 0.4
         synthesizer.speak(utterance)
     }

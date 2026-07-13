@@ -126,10 +126,12 @@ struct ContentView: View {
         }
     }
 
+    // Speak the Georgian text with the ka-GE voice, or stay silent if that
+    // voice isn't installed — never fall back to an English voice.
     private func speak(_ text: String) {
+        guard let voice = AVSpeechSynthesisVoice(language: "ka-GE") else { return }
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "ka-GE")
-            ?? AVSpeechSynthesisVoice(language: "en-US")
+        utterance.voice = voice
         utterance.rate = 0.4
         synthesizer.speak(utterance)
     }
