@@ -12,9 +12,11 @@ struct GeorgianLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: GeorgianActivityAttributes.self) { context in
             // Lock Screen / banner presentation — reuses the widget's card.
+            // Give it a fixed height (the Live Activity offers none), so the
+            // card's GeometryReader gets real dimensions and renders exactly
+            // like the systemMedium widget instead of collapsing.
             LetterCardView(letter: context.state.letter)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 6)
+                .frame(height: 150)
                 .activityBackgroundTint(nil)
         } dynamicIsland: { context in
             let letter = context.state.letter
