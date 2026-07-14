@@ -5,12 +5,17 @@ struct FlashcardView: View {
     @Environment(FlashcardViewModel.self) private var viewModel
 
     var body: some View {
-        VStack(spacing: 32) {
+        Group {
             if viewModel.session.isComplete {
                 SessionCompleteView(viewModel: viewModel)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                cardContent
-                actionButtons
+                VStack(spacing: 28) {
+                    cardContent
+                    actionButtons
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
         }
         .padding()
@@ -26,10 +31,12 @@ struct FlashcardView: View {
         if let letter = viewModel.session.currentLetter {
             VStack(spacing: 16) {
                 Text(letter.id)
-                    .font(.system(size: 120, weight: .light))
+                    .font(.system(size: 130, weight: .regular))
+                    .foregroundStyle(.tint)
+                    .minimumScaleFactor(0.5)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 200)
-                    .background(.quaternary, in: RoundedRectangle(cornerRadius: 20))
+                    .frame(height: 230)
+                    .practiceCard(cornerRadius: 28)
 
                 if viewModel.session.isRevealed {
                     VStack(spacing: 8) {

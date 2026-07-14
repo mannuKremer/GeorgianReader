@@ -20,10 +20,7 @@ struct PracticeView: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
-                .padding(.top, 8)
-
-                Divider()
-                    .padding(.top, 8)
+                .padding(.vertical, 12)
 
                 switch mode {
                 case .flashcard: FlashcardView()
@@ -31,6 +28,8 @@ struct PracticeView: View {
                 case .match:     MatchView()
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("Practice")
         }
     }

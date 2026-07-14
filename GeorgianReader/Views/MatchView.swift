@@ -5,37 +5,44 @@ struct MatchView: View {
     @Environment(MatchViewModel.self) private var viewModel
 
     var body: some View {
-        VStack(spacing: 24) {
+        Group {
             if viewModel.session.isComplete {
                 MatchCompleteView(viewModel: viewModel)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                Text("Tap a letter, then its sound")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                VStack(spacing: 18) {
+                    Text("TAP A LETTER, THEN ITS SOUND")
+                        .font(.system(size: 12, weight: .semibold))
+                        .tracking(1.5)
+                        .foregroundStyle(.tertiary)
 
-                HStack(alignment: .top, spacing: 16) {
-                    VStack(spacing: 10) {
-                        ForEach(viewModel.session.leftItems) { item in
-                            MatchCard(
-                                item: item,
-                                state: cardState(for: item, isLeft: true)
-                            ) {
-                                viewModel.selectLeft(item)
+                    HStack(alignment: .top, spacing: 14) {
+                        VStack(spacing: 12) {
+                            ForEach(viewModel.session.leftItems) { item in
+                                MatchCard(
+                                    item: item,
+                                    state: cardState(for: item, isLeft: true)
+                                ) {
+                                    viewModel.selectLeft(item)
+                                }
+                            }
+                        }
+
+                        VStack(spacing: 12) {
+                            ForEach(viewModel.session.rightItems) { item in
+                                MatchCard(
+                                    item: item,
+                                    state: cardState(for: item, isLeft: false)
+                                ) {
+                                    viewModel.selectRight(item)
+                                }
                             }
                         }
                     }
 
-                    VStack(spacing: 10) {
-                        ForEach(viewModel.session.rightItems) { item in
-                            MatchCard(
-                                item: item,
-                                state: cardState(for: item, isLeft: false)
-                            ) {
-                                viewModel.selectRight(item)
-                            }
-                        }
-                    }
+                    Spacer(minLength: 0)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
         }
         .padding()
@@ -73,33 +80,37 @@ private struct MatchCard: View {
     var body: some View {
         Button(action: action) {
             Text(item.display)
-                .font(.title2)
+                .font(.system(size: 22, weight: .semibold))
+                .foregroundStyle(state == .matched ? .secondary : .primary)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
-                .background(backgroundColor, in: RoundedRectangle(cornerRadius: 12))
+                .frame(height: 60)
+                .background(backgroundColor, in: RoundedRectangle(cornerRadius: 16))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(borderColor, lineWidth: state == .selected || state == .matched ? 2 : 0)
+                    RoundedRectangle(cornerRadius: 16)
+                        .strokeBorder(borderColor, lineWidth: 2)
                 )
         }
         .buttonStyle(.plain)
+        .shadow(color: .black.opacity(state == .idle ? 0.05 : 0), radius: 6, y: 2)
         .disabled(state == .matched || state == .flashWrong)
         .animation(.easeInOut(duration: 0.2), value: state)
     }
 
     private var backgroundColor: Color {
         switch state {
-        case .idle, .selected: return Color(.secondarySystemBackground)
-        case .matched:         return .green.opacity(0.15)
-        case .flashWrong:      return .red.opacity(0.15)
+        case .idle:       return Color(.secondarySystemGroupedBackground)
+        case .selected:   return Color.accentColor.opacity(0.12)
+        case .matched:    return .green.opacity(0.15)
+        case .flashWrong: return .red.opacity(0.15)
         }
     }
 
     private var borderColor: Color {
         switch state {
-        case .selected:  return .accentColor
-        case .matched:   return .green
-        default:         return .clear
+        case .selected:   return .accentColor
+        case .matched:    return .green
+        case .flashWrong: return .red
+        case .idle:       return .clear
         }
     }
 }
@@ -124,7 +135,6 @@ private struct MatchCompleteView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .tint(.green)
         }
     }
 }
