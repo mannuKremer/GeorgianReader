@@ -1,48 +1,75 @@
 import SwiftUI
 import GeorgianCore
 
-/// The letter card: massive glyph on the left; romanization, name, and example
-/// on the right. Shared by the systemMedium widget and the Live Activity so both
-/// stay visually identical. Extracted verbatim from the widget's medium view —
-/// no design change.
+/// Minimalist learning card: a "GEORGIAN" section label, a large wine-red glyph
+/// with the letter name beneath it, and labeled SOUND / EXAMPLE fields on the
+/// right. Shared by the systemMedium widget and the Live Activity banner.
 struct LetterCardView: View {
     let letter: GeorgianLetter
 
     var body: some View {
-        HStack(alignment: .center, spacing: 0) {
-            // Left: massive Georgian glyph
-            Text(letter.id)
-                .font(.system(size: 110, weight: .thin))
-                .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity, alignment: .center)
+        VStack(alignment: .leading, spacing: 10) {
+            sectionLabel("GEORGIAN")
 
-            // Right: romanization large + name + example small
-            VStack(alignment: .leading, spacing: 4) {
-                Spacer()
+            HStack(alignment: .top, spacing: 20) {
+                // Left: large glyph + name
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(letter.id)
+                        .font(.system(size: 84, weight: .medium))
+                        .foregroundStyle(Color("GeorgianWine"))
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text(letter.name)
+                        .font(.system(size: 13, weight: .semibold))
+                        .lineLimit(1)
+                }
 
-                Text(letter.romanization)
-                    .font(.system(size: 52, weight: .semibold))
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
+                // Right: labeled fields
+                VStack(alignment: .leading, spacing: 12) {
+                    labeledField("SOUND") {
+                        Text(letter.romanization)
+                            .font(.system(size: 24, weight: .bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                    }
+                    labeledField("EXAMPLE") {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(letter.exampleWord)
+                                .font(.system(size: 14, weight: .regular))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
+                            Text(letter.exampleTransliteration)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
+                        }
+                    }
+                }
 
-                Text(letter.name)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-
-                Spacer()
-
-                Text(letter.exampleWord)
-                    .font(.subheadline)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
-                Text(letter.exampleTransliteration)
-                    .font(.caption2)
-                    .foregroundStyle(.quaternary)
-                    .lineLimit(1)
+                Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, 4)
+        }
+        .padding()
+    }
+
+    private func sectionLabel(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 11, weight: .semibold))
+            .tracking(1.5)
+            .foregroundStyle(.tertiary)
+    }
+
+    private func labeledField<Value: View>(
+        _ label: String,
+        @ViewBuilder value: () -> Value
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label)
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.2)
+                .foregroundStyle(.tertiary)
+            value()
         }
     }
 }

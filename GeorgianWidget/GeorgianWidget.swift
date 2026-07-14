@@ -128,7 +128,7 @@ struct GeorgianWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             GeorgianWidgetEntryView(entry: entry)
-                .containerBackground(.fill.tertiary, for: .widget)
+                .containerBackground(Color(.systemBackground), for: .widget)
                 .widgetURL(deepLinkURL(for: entry.letter))
         }
         .configurationDisplayName("Georgian Letter")
