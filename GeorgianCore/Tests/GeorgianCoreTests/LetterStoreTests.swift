@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import GeorgianCore
 
@@ -41,5 +42,23 @@ struct LetterStoreTests {
         let allIDs = Set(store.allLetters.map(\.id))
         let subset = store.randomSubset(count: 5, excluding: allIDs)
         #expect(subset.count == 5)
+    }
+
+    @Test("frequency order covers all 33 letters once, starting with the vowels")
+    func frequencyOrder() {
+        let ids = store.frequencyOrdered.map(\.id)
+        #expect(ids.count == 33)
+        #expect(Set(ids) == Set(store.allLetters.map(\.id)))
+        #expect(Array(ids.prefix(4)) == ["ა", "ე", "ი", "ო"])
+    }
+
+    @Test("the slot letter follows the frequency order and repeats every 33 slots")
+    func slotRotation() {
+        let interval: TimeInterval = 2 * 3600
+        for slot in 0..<66 {
+            let date = Date(timeIntervalSince1970: TimeInterval(slot) * interval + 60)
+            let expected = store.frequencyOrdered[slot % 33]
+            #expect(store.currentSlotLetter(at: date, interval: interval) == expected)
+        }
     }
 }

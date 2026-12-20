@@ -8,8 +8,9 @@ private struct ComplicationItem {
     let subtitle: String
 }
 
-// All 33 letters in frequency order, then 5 Batumi words = 38 items total.
-// One full cycle = 76 hours (~3 days) at 2-hour intervals.
+// All 33 letters in frequency order, the same order as LetterStore.frequencyOrdered,
+// so the complication shows the same letter as the widget, the Live Activity and the Mac
+// at every moment. One full cycle = 66 hours at 2-hour intervals.
 private let startingSet: [ComplicationItem] = [
     ComplicationItem(georgian: "ა", romanization: "a",   isWord: false, subtitle: "Ani"),
     ComplicationItem(georgian: "ე", romanization: "e",   isWord: false, subtitle: "Eni"),
@@ -44,11 +45,6 @@ private let startingSet: [ComplicationItem] = [
     ComplicationItem(georgian: "ჰ", romanization: "h",   isWord: false, subtitle: "Hae"),
     ComplicationItem(georgian: "ჟ", romanization: "zh",  isWord: false, subtitle: "Zhani"),
     ComplicationItem(georgian: "პ", romanization: "p'",  isWord: false, subtitle: "P'ari"),
-    ComplicationItem(georgian: "ბათუმი",    romanization: "Ba·tu·mi",     isWord: true, subtitle: "Your city"),
-    ComplicationItem(georgian: "ბულვარი",   romanization: "Bul·va·ri",    isWord: true, subtitle: "Boulevard"),
-    ComplicationItem(georgian: "კაფე",      romanization: "Ka·fe",        isWord: true, subtitle: "Café"),
-    ComplicationItem(georgian: "ღვინო",     romanization: "Ghvi·no",      isWord: true, subtitle: "Wine"),
-    ComplicationItem(georgian: "გამარჯობა", romanization: "Ga·mar·jo·ba", isWord: true, subtitle: "Hello"),
 ]
 
 struct GeorgianEntry: TimelineEntry {
